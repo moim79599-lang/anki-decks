@@ -40,7 +40,7 @@
 {"u":15,"fr":"Après le nul des deux côtés, le match est entré en prolongation.","mots":["双方","战平","以后","比赛","进入","了","加时赛"],"rep":"双方战平以后，比赛进入了加时赛。","alt":[],"new":"加时赛","pin":"jiāshísài","sens":"prolongation"},
 
 {"u":16,"fr":"L'école a établi un plan de recyclage des déchets.","mots":["学校","制定","了","一","个","垃圾","回收","方案"],"rep":"学校制定了一个垃圾回收方案。","alt":["一个垃圾回收方案，学校制定了。"],"new":"回收","pin":"huíshōu","sens":"recycler, récupérer"},
-{"u":16,"fr":"Les bouteilles en plastique sont recyclables : attention en les jetant.","mots":["塑料","瓶","是","可回收","的","扔","的","时候","要","注意"],"rep":"塑料瓶是可回收的，扔的时候要注意。","alt":[],"new":"可回收","pin":"kěhuíshōu","sens":"recyclable"},
+{"u":16,"fr":"Les bouteilles en verre sont recyclables : attention en les jetant.","mots":["玻璃","瓶","是","可回收","的","扔","的","时候","要","注意"],"rep":"玻璃瓶是可回收的，扔的时候要注意。","alt":[],"new":"可回收","pin":"kěhuíshōu","sens":"recyclable"},
 {"u":16,"fr":"Le recyclage des ressources permet de réduire le gaspillage.","mots":["资源","循环","利用","可以","减少","浪费"],"rep":"资源循环利用可以减少浪费。","alt":[],"new":"循环","pin":"xúnhuán","sens":"cycle, recyclage"},
 {"u":16,"fr":"Qui a une meilleure idée ?","mots":["谁","有","更","好","的","点子"],"rep":"谁有更好的点子？","alt":[],"new":"点子","pin":"diǎnzi","sens":"idée"},
 {"u":16,"fr":"Ce plan est d'abord testé en pilote dans deux classes.","mots":["这","个","计划","先","在","两","个","班","试点"],"rep":"这个计划先在两个班试点。","alt":["在两个班，这个计划先试点。"],"new":"试点","pin":"shìdiǎn","sens":"test pilote"},
