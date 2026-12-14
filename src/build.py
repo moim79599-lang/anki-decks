@@ -194,6 +194,24 @@ def main():
     for w in warnings:
         print("AVERTISSEMENT:", w)
 
+    ordered = sorted(entries, key=lambda e: e["u"])
+    first_seen = {}
+    for i, e in enumerate(ordered):
+        first_seen.setdefault(e["new"], i)
+    cumulative_errors = []
+    for i, e in enumerate(ordered):
+        text = "".join(e["mots"])
+        for w, j in first_seen.items():
+            if j > i and w != e["new"] and w in text:
+                cumulative_errors.append(
+                    f"U{e['u']}: utilise « {w} » (introduit en U{ordered[j]['u']}) avant son introduction — {e['rep']}"
+                )
+    if cumulative_errors:
+        print("ERREURS CUMULATIVES (mot nouveau utilisé avant son introduction):")
+        for x in cumulative_errors:
+            print(" -", x)
+        sys.exit(1)
+
     counts = {}
     for e in entries:
         counts[e["u"]] = counts.get(e["u"], 0) + 1
@@ -241,7 +259,21 @@ def main():
 
     pkg = genanki.Package(all_decks)
     pkg.write_to_file(OUT)
+
+    vocab_path = os.path.join(os.path.dirname(OUT), "vocabulaire_appris.md")
+    with open(vocab_path, "w", encoding="utf-8") as f:
+        f.write("# Vocabulaire appris (cumulatif)\n\n")
+        f.write("Mots nouveaux introduits phrase par phrase, dans l'ordre du deck. ")
+        f.write("À partir de chaque ligne, tout ce qui est au-dessus est considéré comme connu.\n\n")
+        f.write(f"Total : {len(ordered)} mots nouveaux.\n\n")
+        for u in sorted(names):
+            f.write(f"## U{u:02d} — {names[u]}\n\n")
+            f.write("| Mot | Pinyin | Sens |\n|---|---|---|\n")
+            for e in [x for x in ordered if x["u"] == u]:
+                f.write(f"| {e['new']} | {e['pin']} | {e['sens']} |\n")
+            f.write("\n")
     print(f"OK: {len(notes)} notes, {len(all_decks)} paquets -> {OUT}")
+    print(f"OK: vocabulaire cumulatif -> {vocab_path}")
 
 if __name__ == "__main__":
     main()
